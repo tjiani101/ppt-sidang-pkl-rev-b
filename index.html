@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sidang PKL — Tim PKL XII TKJ-A | Nenet Computer Bandung</title>
+  <link rel="icon" type="image/webp" href="logo/logo-smk.png.webp">
+  <meta name="description" content="Presentasi interaktif Sidang Praktik Kerja Lapangan (PKL) SMK MedikaCom Bandung jurusan TKJ di Nenet Computer Bandung.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Fira+Code:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=2">
+  <link rel="stylesheet" href="css/styles.css?v=2">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./js/vendor/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body class="is-dark-slide">
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="sr-only" aria-live="polite" id="slideAnnouncer"></div>
+
+  <!-- Optional Laser Pointer Overlay (Toggled with L key or HUD button) -->
+  <div class="laser-dot" id="laserDot" aria-hidden="true"></div>
+
+  <!-- Persistent Top-Left Defense Timer (30m defense + 2m headroom) -->
+  <aside class="timer-dock" id="defenseTimer" data-state="idle" data-running="false" data-muted="false" data-alarm="false" aria-label="Timer sidang PKL 32 menit (30 menit sidang + 2 menit cadangan)">
+    <button type="button" class="timer-toggle-btn" id="timerToggleBtn" aria-pressed="false" aria-label="Mulai timer sidang 32 menit (T)" title="Timer Sidang 32:00 (30m + 2m cadangan) · Klik atau tekan T untuk mulai / jeda">
+      <span class="timer-dot" aria-hidden="true"></span>
+      <span class="timer-text">
+        <span class="mono-num timer-digits" id="timerDisplay">32:00</span>
+        <span class="timer-sub" id="timerStatusLabel">Siap · 30m + 2m</span>
+      </span>
+      <span class="timer-play-badge" aria-hidden="true">
+        <svg class="timer-icon timer-icon--play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+        <svg class="timer-icon timer-icon--pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" hidden><rect x="5" y="4" width="5" height="16" rx="1"></rect><rect x="14" y="4" width="5" height="16" rx="1"></rect></svg>
+      </span>
+    </button>
+
+    <span class="hud-divider" aria-hidden="true"></span>
+
+    <div class="timer-actions">
+      <button type="button" class="timer-ctrl-btn" id="timerResetBtn" aria-label="Reset timer ke 32 menit" title="Reset ke 32:00" disabled>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+      </button>
+
+      <button type="button" class="timer-ctrl-btn timer-sound-btn" id="timerSoundBtn" aria-pressed="false" aria-label="Suara alarm aktif, klik untuk bisukan" title="Suara alarm aktif · Klik untuk bisukan atau hentikan alarm">
+        <svg class="timer-sound-icon timer-sound-icon--on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+        <svg class="timer-sound-icon timer-sound-icon--off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        <span class="timer-stop-label" id="timerStopLabel" hidden>Stop</span>
+      </button>
+
+      <button type="button" class="timer-ctrl-btn timer-test-btn" id="timerTestBtn" aria-pressed="false" aria-label="Tes bunyi alarm dan suara waktu habis" title="Tes suara alarm &amp; ucapan waktu habis">Tes</button>
+    </div>
+  </aside>
+
+  <main class="deck-stage" id="deckStage">
+    <!-- =====================================================================
+         SLIDE 1: COVER & INTERACTIVE MOTHERBOARD ARCHITECTURE
+         ===================================================================== -->
+    <section class="slide slide--dark is-active" data-slide="0" data-theme="dark" data-title="Sampul & Arsitektur Sistem" aria-roledescription="slide" aria-label="Slide 1 dari 15: Sampul Sidang PKL">
+      <div class="slide-inner">
+        <div class="grid-2-asymmetric">
+          <div class="slide-header" data-anim="lead">
+            <div class="brand-bar">
+              <div class="brand-mark-group">
+                <img class="brand-mark" src="logo/logo-smk.png.webp" alt="Logo SMK MedikaCom Bandung" decoding="async">
+                <img class="brand-mark brand-mark--cover" src="logo/logo%20nenet%20computer.jpeg" alt="Logo Nenet Computer Bandung" decoding="async">
+              </div>
+              <span class="meta-pill">SMK MedikaCom Bandung · Pusat Keunggulan · TA 2026/2027</span>
+            </div>
+
+            <h1 class="hero-title">Sidang Praktik Kerja Lapangan</h1>
+            <p class="slide-lead">Perakitan komputer, pengujian perangkat keras, dan konsultasi pelanggan di Nenet Computer Bandung.</p>
+
+            <dl class="meta-grid" data-anim="support">
+              <div class="meta-item--wide">
+                <dt class="meta-item-label">Tim Peserta PKL · Kelas XII TKJ-A</dt>
+                <dd class="meta-item-val">
+                  <ul class="team-name-grid">
+                    <li>Abdul Ghani Putra Permana</li>
+                    <li>Gilang Adnaan Rismansyah</li>
+                    <li>Azmi Zulvi Fahmi</li>
+                    <li>Muhammad Viki Pratama</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt class="meta-item-label">Periode &amp; Lokasi</dt>
+                <dd class="meta-item-val">20 Jul – 20 Nov 2026 · Bandung</dd>
+              </div>
+              <div>
+                <dt class="meta-item-label">Pembimbing Sekolah &amp; DUDI</dt>
+                <dd class="meta-item-val">Kaka Pradita, S.Ds. · Ferry Andriansyah</dd>
+              </div>
+            </dl>
+
+            <div class="cta-row" data-anim="support">
+              <button type="button" class="btn btn-primary" id="startDeckBtn">
+                <span>Mulai Presentasi</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg>
+              </button>
+              <button type="button" class="btn btn-outline" data-open-overview>
+                <span>Peta 15 Slide (G)</span>
+              </button>
+              <button type="button" class="btn btn-outline" data-toggle-notes>
+                <span>Cue Bicara (N)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="blueprint-frame" data-anim="visual">
+            <div class="stage-3d-viewport stage-3d-viewport--hero" data-stage-3d="0" aria-label="Visualisasi 3D interaktif arsitektur komponen motherboard PC"></div>
+            <div class="blueprint-readout" id="pcbReadout">
+              <span id="pcbReadoutTitle"><strong>CPU Socket</strong> — Orientasi segitiga wajib sejajar sebelum penguncian soket.</span>
+              <span class="cue-tag">Klik part 3D</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 2: PROFIL & EKOSISTEM DUAL-LOKASI + OMNICHANNEL
+         ===================================================================== -->
+    <section class="slide" data-slide="1" data-theme="light" data-title="Ekosistem & Dual-Lokasi DUDI" aria-roledescription="slide" aria-label="Slide 2 dari 15: Profil dan Ekosistem Dual-Lokasi Nenet Computer">
+      <div class="slide-inner">
+        <div class="slide-header-row" data-anim="lead">
+          <div class="slide-header">
+            <div class="brand-bar">
+              <img class="brand-mark brand-mark--cover" src="logo/logo%20nenet%20computer.jpeg" alt="Logo Nenet Computer" decoding="async">
+              <h2 class="slide-title">Ekosistem Nenet Computer Bandung</h2>
+            </div>
+            <p class="slide-lead">Pimpinan: Dede Hendra · Klik node alur di bawah untuk menyorot pembagian kerja toko, gudang, dan kanal daring.</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Pilih node ekosistem">
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-loc="toko">Toko BTM Mall</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-loc="gudang">Gudang Cisaranten</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-loc="daring">Kanal Daring</button>
+          </div>
+        </div>
+
+        <div class="grid-2-asymmetric grid-2-photo-right">
+          <div class="stack-col" data-anim="support">
+            <div class="topology-diagram">
+              <div class="stage-3d-viewport stage-3d-viewport--compact" data-stage-3d="1" aria-label="Diorama 3D ekosistem Omnichannel, Toko BTM Mall, dan Gudang Cisaranten"></div>
+            </div>
+
+            <div class="surface-box">
+              <div class="cue-head-row">
+                <h3 class="card-title" id="locTitle">Toko · BTM Mall Lt. 2 Blok AA 34</h3>
+                <span class="cue-tag" id="locBadge">Fokus Layanan Tatap Muka</span>
+              </div>
+              <div class="chip-grid" id="locChips">
+                <span class="cue-chip">Konsultasi Spek &amp; Anggaran</span>
+                <span class="cue-chip">Penjualan &amp; Ambil Unit</span>
+                <span class="cue-chip">Edukasi Pelanggan Awam</span>
+              </div>
+              <div class="segmen-strip">
+                <span class="segmen-label">Segmen:</span>
+                <span class="mini-pill">Kantor &amp; Kasir</span>
+                <span class="mini-pill">Sekolah / UNBK</span>
+                <span class="mini-pill">Gaming</span>
+                <span class="mini-pill">Desain &amp; Rendering</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-col-narrow" data-anim="visual">
+            <button type="button" class="photo-trigger" data-lightbox-src="img/foto%20ber2%20di%20toko%20%231.jpeg" data-lightbox-caption="Dokumentasi bertugas di gerai Nenet Computer, BTM Mall Lt. 2 Blok AA 34 Bandung">
+              <div class="photo-frame photo-frame--portrait">
+                <img class="img-focal-top" src="img/foto%20ber2%20di%20toko%20%231.jpeg" alt="Dokumentasi di gerai Nenet Computer BTM Mall Bandung" decoding="async">
+              </div>
+              <div class="photo-caption">
+                <span>Gerai Nenet Computer · BTM Mall</span>
+                <span>Perbesar</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 3: SEJARAH & INTERACTIVE 4-MONTH PKL TIMELINE SCRUBBER
+         ===================================================================== -->
+    <section class="slide" data-slide="2" data-theme="light" data-title="Sejarah & Peta 4 Bulan PKL" aria-roledescription="slide" aria-label="Slide 3 dari 15: Sejarah Perusahaan dan Peta Perjalanan 4 Bulan">
+      <div class="slide-inner">
+        <div class="slide-header-row" data-anim="lead">
+          <div class="slide-header">
+            <h2 class="slide-title">Sejarah DUDI &amp; Rotasi 4 Bulan PKL</h2>
+            <p class="slide-lead">Dari perintisan 2017 hingga rotasi praktik nyata antara Gudang Cisaranten dan Toko BTM Mall.</p>
+          </div>
+          <div class="history-strip history-strip--compact">
+            <div class="history-node"><strong>~2017</strong><span>Rintisan BTM Mall</span></div>
+            <div class="history-node"><strong>Omnichannel</strong><span>Ribuan Transaksi Daring</span></div>
+            <div class="history-node"><strong>2 Lokasi</strong><span>Toko &amp; Gudang Terpisah</span></div>
+          </div>
+        </div>
+
+        <div class="scrubber-bar" role="tablist" aria-label="Pilih fase bulan PKL" data-anim="support">
+          <button type="button" class="scrubber-btn" role="tab" aria-selected="true" data-month="0">
+            <span class="mono-num scrubber-date">Jul – Agu 2026</span>
+            <strong>Adaptasi &amp; PC Kantor</strong>
+            <span class="scrubber-loc">Gudang &amp; Toko</span>
+          </button>
+          <button type="button" class="scrubber-btn" role="tab" aria-selected="false" data-month="1">
+            <span class="mono-num scrubber-date">Sep 2026</span>
+            <strong>PC Gaming &amp; Uji POST</strong>
+            <span class="scrubber-loc">Gudang</span>
+          </button>
+          <button type="button" class="scrubber-btn" role="tab" aria-selected="false" data-month="2">
+            <span class="mono-num scrubber-date">Okt 2026</span>
+            <strong>Konsultasi &amp; Kreator</strong>
+            <span class="scrubber-loc">Toko &amp; Gudang</span>
+          </button>
+          <button type="button" class="scrubber-btn" role="tab" aria-selected="false" data-month="3">
+            <span class="mono-num scrubber-date">Nov 2026</span>
+            <strong>Finalisasi &amp; Penutupan</strong>
+            <span class="scrubber-loc">Toko &amp; Gudang</span>
+          </button>
+        </div>
+
+        <div class="grid-2-asymmetric grid-2-photo-right" data-anim="visual">
+          <div class="surface-box stack-col">
+            <div class="cue-head-row">
+              <h3 class="card-title" id="monthTitle">Fase 1: Jul – Agu 2026 · Adaptasi &amp; PC Kantor</h3>
+              <span class="cue-tag" id="monthLocTag">Rotasi Gudang &amp; Toko</span>
+            </div>
+
+            <!-- Visual Progress Track -->
+            <div class="month-meter-wrap">
+              <div class="month-meter-labels mono-num">
+                <span>20 Jul</span>
+                <span>Agu</span>
+                <span>Sep</span>
+                <span>Okt</span>
+                <span>20 Nov</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" id="monthProgressFill" style="transform: scaleX(0.25);"></div>
+              </div>
+            </div>
+
+            <div class="stage-3d-viewport stage-3d-viewport--mini" data-stage-3d="2" aria-label="Visualisasi 3D evolusi rakitan tiap bulan PKL"></div>
+
+            <div class="chip-grid" id="monthChips">
+              <span class="cue-chip">Pengenalan alur kerja &amp; stok</span>
+              <span class="cue-chip">Cek kelengkapan part pesanan</span>
+              <span class="cue-chip">Rakit PC standar / kantor</span>
+            </div>
+
+            <div class="rotation-visual" id="monthRotationBox">
+              <div class="rot-pill is-active" data-rot="gudang">Gudang · Stok &amp; Rakit</div>
+              <div class="rot-pill is-active" data-rot="toko">Toko · Kenal Pelayanan</div>
+            </div>
+          </div>
+
+          <div class="photo-col-narrow">
+            <button type="button" class="photo-trigger" id="monthPhotoTrigger" data-lightbox-src="img/foto%20ber4%20%231.jpeg" data-lightbox-caption="Dokumentasi Juli 2026 bersama komponen RTX, motherboard A520M, dan prosesor Intel Core">
+              <div class="photo-frame photo-frame--portrait">
+                <img class="img-focal-top" id="monthPhotoImg" src="img/foto%20ber4%20%231.jpeg" alt="Dokumentasi fase awal PKL bersama tim dan komponen baru" decoding="async">
+              </div>
+              <div class="photo-caption">
+                <span id="monthPhotoLabel">Dokumentasi Jul–Agu 2026</span>
+                <span>Perbesar</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 4: VISUALISASI JAM KERJA & SIMULATOR BEBAN HARIAN
+         ===================================================================== -->
+    <section class="slide slide--dark" data-slide="3" data-theme="dark" data-title="Visualisasi Jam Kerja Lapangan" aria-roledescription="slide" aria-label="Slide 4 dari 15: Visualisasi Jam Kerja dan Beban Harian">
+      <div class="slide-inner">
+        <div class="slide-header-row" data-anim="lead">
+          <div class="slide-header">
+            <h2 class="slide-title">Jam Kerja Lapangan: Realita vs Standar</h2>
+            <p class="slide-lead">Masuk konsisten pukul 09.30 WIB — klik kondisi untuk melihat perbandingan durasi dan ketahanan fisik.</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Pilih skenario jam kerja">
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-shift="standar">Standar 8 Jam</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-shift="rata">Rata-rata Harian</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-shift="padat">Pesanan Padat</button>
+          </div>
+        </div>
+
+        <div class="grid-2-equal">
+          <div class="blueprint-frame clock-panel" data-anim="support">
+            <div class="cue-head-row" style="margin-bottom: 0.45rem;">
+              <strong id="shiftArcDuration" class="mono-num" style="font-size: 1.35rem; color: var(--slate-50);">8 Jam</strong>
+              <span id="shiftArcRange" class="mono-num" style="font-size: var(--text-xs); font-weight: 600; color: var(--ok-ink);">09.30 – 17.30 WIB</span>
+            </div>
+            <div class="stage-3d-viewport stage-3d-viewport--clock" data-stage-3d="3" aria-label="Kronometer 3D perbandingan jam kerja harian mulai 09.30 WIB"></div>
+            <div class="blueprint-readout">
+              <span id="shiftCueText"><strong>Beban Ideal:</strong> Fokus perakitan terjaga, fisik siswa SMK tetap bugar.</span>
+              <span class="cue-tag" id="shiftLoadBadge">Proporsional</span>
+            </div>
+          </div>
+
+          <div class="surface-box stack-col" data-anim="visual">
+            <h3 class="card-title">Perbandingan Visual Durasi Harian</h3>
+            <div class="bars-stack">
+              <div class="bar-row">
+                <span class="bar-label">Standar Umum</span>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill bar-fill--ok" data-scale style="--target-scale: 0.62;"></div>
+                </div>
+                <span class="bar-val">8 Jam</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Rata-rata PKL (19–20 WIB)</span>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill" data-scale style="--target-scale: 0.82;"></div>
+                </div>
+                <span class="bar-val">9,5–10,5 Jam</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Pesanan Padat (~22 WIB)</span>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill bar-fill--copper" data-scale style="--target-scale: 1;"></div>
+                </div>
+                <span class="bar-val">&gt; 12 Jam</span>
+              </div>
+            </div>
+
+            <div class="chip-grid" style="margin-top: 0.5rem;">
+              <span class="cue-chip">Masuk 09.30 WIB</span>
+              <span class="cue-chip">Rotasi Toko &amp; Gudang</span>
+              <span class="cue-chip">Evaluasi Pembagian Shift</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 5: MEJA KERJA — INSPEKSI 9 KOMPONEN & 2 ALAT UTAMA
+         ===================================================================== -->
+    <section class="slide slide--dark" data-slide="4" data-theme="dark" data-title="Meja Kerja: Alat & Komponen" aria-roledescription="slide" aria-label="Slide 5 dari 15: Persiapan Alat dan 9 Komponen Perakitan">
+      <div class="slide-inner">
+        <div class="slide-header-row" data-anim="lead">
+          <div class="slide-header">
+            <h2 class="slide-title">Meja Kerja: Inspeksi Alat &amp; Komponen</h2>
+            <p class="slide-lead">Klik komponen atau alat untuk cek titik kritis, lalu tandai kelengkapan sebelum perakitan dimulai.</p>
+          </div>
+          <div class="cta-row">
+            <span class="meta-pill mono-num" id="hwCheckedCounter">0 / 9 Terverifikasi</span>
+            <button type="button" class="btn btn-outline" id="hwCheckAllBtn" style="padding: 0.45rem 0.9rem;">Tandai Semua Siap</button>
+          </div>
+        </div>
+
+        <div class="grid-2-asymmetric">
+          <div class="stack-col" data-anim="support">
+            <div class="hw-grid" id="hwGrid">
+              <button type="button" class="hw-item is-selected" data-hw="cpu">
+                <svg class="hw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path></svg>
+                <span>Prosesor (CPU)</span>
+                <span class="hw-check-dot" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="hw-item" data-hw="cooler">
+                <svg class="hw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M12 4v5.5M18.9 16l-4.7-2.8M5.1 16l4.7-2.8"></path></svg>
+                <span>CPU Cooler</span>
+                <span class="hw-check-dot" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="hw-item" data-hw="mobo">
+                <svg class="hw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><rect x="7" y="7" width="6" height="6" rx="1"></rect><path d="M16 7v10M7 17h6"></path></svg>
+                <span>Motherboard</span>
+                <span class="hw-check-dot" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="hw-item" data-hw="ram">
+                <svg class="hw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="1.5"></rect><path d="M7 11v2M11 11v2M15 11v2M17 17v2M7 17v2"></path></svg>
+                <span>RAM DDR</span>
+                <span class="hw-check-dot" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="hw-item" data-hw="storage">
+                <svg class="hw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1.5"></rect><circle cx="17" cy="12" r="1.5"></circle><path d="M7 12h6"></path></svg>
+                <span>SSD NVMe / HDD</span>
+                <span class="hw-check-dot" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="hw-item" data-hw="gpu">
+                <svg class="hw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"></rect><circle cx="9" cy="12" r="2.5"></circle><circle cx="16" cy="12" r="2.5"></circle></svg>
+                <span>GPU / VGA</span>
+                <span class="hw-check-dot" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="hw-item" data-hw="psu">
+                <svg class="hw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M13 8l-3 4h4l-3 4"></path></svg>
+                <span>Catu Daya (PSU)</span>
+                <span class="hw-check-dot" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="hw-item" data-hw="fan">
+                <svg class="hw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><circle cx="12" cy="12" r="5"></circle></svg>
+                <span>Kipas Casing</span>
+                <span class="hw-check-dot" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="hw-item" data-hw="casing">
+                <svg class="hw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M10 6h4M10 17h4"></path></svg>
+                <span>Casing PC</span>
+                <span class="hw-check-dot" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="tools-strip">
+              <button type="button" class="tool-chip" data-hw="obeng">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                <span><strong>Obeng Plus Bermagnet</strong> · Baut standoff, mobo &amp; PSU</span>
+              </button>
+              <button type="button" class="tool-chip" data-hw="cutter">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"></path><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle></svg>
+                <span><strong>Cutter</strong> · Buka segel baru &amp; potong cable ties</span>
+              </button>
+            </div>
+
+            <div class="blueprint-readout" id="hwInspector">
+              <span id="hwInspectorText"><strong>Prosesor (CPU)</strong> — Cocokkan seri pada lembar pesanan &amp; periksa keutuhan pin/pad.</span>
+              <button type="button" class="btn btn-outline" id="hwToggleItemBtn" style="padding: 0.35rem 0.75rem; font-size: var(--text-xs);">Tandai Dicek</button>
+            </div>
+          </div>
+
+          <div class="stack-col" data-anim="visual">
+            <div class="cue-head-row">
+              <h3 class="card-title">Inspeksi Visual Komponen &amp; Alat</h3>
+              <div class="segmented segmented--compact" role="tablist" aria-label="Pilih mode tampilan meja kerja">
+                <button type="button" class="seg-btn" role="tab" aria-selected="true" data-hw-view="3d">Turntable 3D</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-hw-view="photo">Foto Lapangan</button>
+              </div>
+            </div>
+
+            <div class="blueprint-frame" id="hw3dPanel">
+              <div class="stage-3d-viewport stage-3d-viewport--tall" data-stage-3d="4" aria-label="Turntable 3D interaktif komponen dan alat perakitan"></div>
+            </div>
+
+            <div class="photo-mix-col" id="hwPhotoPanel" hidden>
+              <button type="button" class="photo-trigger" data-lightbox-src="img/foto%20mobo%20%231.jpeg" data-lightbox-caption="Persiapan motherboard dan prosesor dengan thermal paste sebelum masuk ke casing">
+                <div class="photo-frame photo-frame--landscape">
+                  <img src="img/foto%20mobo%20%231.jpeg" alt="Motherboard dan CPU di atas kardus persiapan rakit" decoding="async">
+                </div>
+                <div class="photo-caption">
+                  <span>Motherboard &amp; Thermal Paste</span>
+                  <span>Perbesar</span>
+                </div>
+              </button>
+              <button type="button" class="photo-trigger" data-lightbox-src="img/memegang%20box%20RTX%2030%20Series.jpeg" data-lightbox-caption="Pengecekan unit kartu grafis RTX 30 Series baru bergaransi resmi sebelum perakitan">
+                <div class="photo-frame photo-frame--portrait-compact">
+                  <img class="img-focal-top" src="img/memegang%20box%20RTX%2030%20Series.jpeg" alt="Memegang box GPU RTX 30 Series bergaransi resmi" decoding="async">
+                </div>
+                <div class="photo-caption">
+                  <span>Cek Segel Box RTX 30 Series</span>
+                  <span>Perbesar</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 6: SOP PERAKITAN 4 TAHAP (X-RAY BLUEPRINT VS FOTO NYATA)
+         ===================================================================== -->
+    <section class="slide" data-slide="5" data-theme="light" data-title="SOP Perakitan 4 Tahap" aria-roledescription="slide" aria-label="Slide 6 dari 15: Alur Perakitan Sistematis 4 Tahap">
+      <div class="slide-inner">
+        <div class="slide-header-row" data-anim="lead">
+          <div class="slide-header">
+            <h2 class="slide-title">Alur Perakitan Sistematis 4 Tahap</h2>
+            <p class="slide-lead">Klik tahap 1–4 (atau tekan tombol 1–4) dan ubah tampilan antara Simulasi 3D dan Foto Nyata.</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Mode visual tahap perakitan">
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-assembly-view="xray">Simulasi 3D</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-assembly-view="photo">Foto Lapangan</button>
+          </div>
+        </div>
+
+        <div class="grid-2-asymmetric">
+          <div class="stage-list" role="tablist" aria-label="Tahapan perakitan PC" data-anim="support">
+            <button type="button" class="stage-btn" role="tab" aria-selected="true" data-stage="1">
+              <span class="stage-num">1</span>
+              <span>
+                <span class="stage-heading">Inti di Luar Casing</span>
+                <span class="stage-sub">CPU (segitiga orientasi) · RAM Dual-Channel · M.2 NVMe · Cooler &amp; Pasta</span>
+              </span>
+            </button>
+            <button type="button" class="stage-btn" role="tab" aria-selected="false" data-stage="2">
+              <span class="stage-num">2</span>
+              <span>
+                <span class="stage-heading">Motherboard &amp; PSU ke Casing</span>
+                <span class="stage-sub">Sejajarkan standoff · I/O shield · Baut seimbang · Kompartemen PSU</span>
+              </span>
+            </button>
+            <button type="button" class="stage-btn" role="tab" aria-selected="false" data-stage="3">
+              <span class="stage-num">3</span>
+              <span>
+                <span class="stage-heading">Kabel Daya, Kipas &amp; VGA</span>
+                <span class="stage-sub">24-pin ATX · CPU 4/8-pin · Front Panel · VGA dipasang terakhir demi airflow</span>
+              </span>
+            </button>
+            <button type="button" class="stage-btn" role="tab" aria-selected="false" data-stage="4">
+              <span class="stage-num">4</span>
+              <span>
+                <span class="stage-heading">Manajemen Kabel &amp; Uji Awal</span>
+                <span class="stage-sub">Cable ties di belakang tray · Potong rapi dengan cutter · Siap uji POST</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="blueprint-frame blueprint-frame--light" data-anim="visual">
+            <div id="assemblyXrayPanel">
+              <div class="stage-3d-viewport stage-3d-viewport--stage" data-stage-3d="5" aria-label="Simulasi animasi 3D perakitan PC 4 tahap"></div>
+            </div>
+
+            <div id="assemblyPhotoPanel" hidden>
+              <button type="button" class="photo-trigger" id="assemblyPhotoTrigger" data-lightbox-src="img/foto%20mobo%20%231.jpeg" data-lightbox-caption="Tahap 1: Pemasangan inti CPU dan RAM di luar casing">
+                <div class="photo-frame photo-frame--stage">
+                  <img class="img-focal-top" id="assemblyPhotoImg" src="img/foto%20mobo%20%231.jpeg" alt="Foto lapangan tahap perakitan PC" decoding="async">
+                </div>
+                <div class="photo-caption">
+                  <span id="assemblyPhotoCaption">Tahap 1 · Pemasangan di Atas Kardus Motherboard</span>
+                  <span>Perbesar</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="stage-reason" id="stageReasonText"><strong>Tujuan Teknis:</strong> Mengurangi risiko pin CPU bengkok dan memudahkan pemasangan komponen inti di ruang datar.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 7: SIMULATOR UJI POST & DIAGNOSTIK BIOS
+         ===================================================================== -->
+    <section class="slide slide--dark" data-slide="6" data-theme="dark" data-title="Simulator Uji POST & BIOS" aria-roledescription="slide" aria-label="Slide 7 dari 15: Simulator Pengujian POST dan Diagnostik BIOS">
+      <div class="slide-inner">
+        <div class="slide-header-row" data-anim="lead">
+          <div class="slide-header">
+            <h2 class="slide-title">Simulator Uji Awal (POST) &amp; Cek BIOS</h2>
+            <p class="slide-lead">Simulasikan kondisi normal dan temuan kesalahan umum saat menyalakan PC rakitan pertama kali.</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Pilih skenario pengujian POST">
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-post-case="ok">POST Normal (Lolos)</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-post-case="ram">RAM Kurang Rapat</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-post-case="cpu">Kabel CPU Lepas</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-post-case="boot">SSD Tidak Terbaca</button>
+          </div>
+        </div>
+
+        <div class="grid-2-equal">
+          <!-- Hardware Diagnostic Panel -->
+          <div class="blueprint-frame stack-col" data-anim="support">
+            <div class="cue-head-row">
+              <h3 class="card-title">Status Fisik Unit &amp; Indikator LED</h3>
+              <span class="cue-tag" id="postFanState">Putaran Kipas Normal</span>
+            </div>
+
+            <div class="stage-3d-viewport stage-3d-viewport--post" data-stage-3d="6" aria-label="Simulator 3D unit PC dan monitor diagnostik BIOS POST"></div>
+
+            <!-- 4 Debug LEDs -->
+            <div class="led-stack led-stack--2col">
+              <div class="led-item is-ok" id="ledCpu"><span class="led-dot"></span><span>CPU / Daya 4-8 Pin</span></div>
+              <div class="led-item is-ok" id="ledDram"><span class="led-dot"></span><span>DRAM Dual-Channel</span></div>
+              <div class="led-item is-ok" id="ledVga"><span class="led-dot"></span><span>Display / VGA Signal</span></div>
+              <div class="led-item is-ok" id="ledBoot"><span class="led-dot"></span><span>Storage NVMe / SATA</span></div>
+            </div>
+
+            <div class="blueprint-readout">
+              <span id="postActionCue"><strong>Tindakan Teknisi:</strong> Seluruh kipas berputar stabil, lanjut verifikasi kapasitas di BIOS.</span>
+            </div>
+          </div>
+
+          <!-- Mock BIOS / POST Monitor Screen -->
+          <div class="bios-monitor" data-anim="visual">
+            <div class="bios-topbar">
+              <span class="mono-num">UEFI / BIOS POST MONITOR</span>
+              <span class="bios-pill is-ok" id="biosScreenBadge">DISPLAY OK</span>
+            </div>
+            <div class="bios-screen mono-num" id="biosScreenBody">
+              <div class="bios-line"><span>POST Power-On Self Test</span><span class="bios-val-ok">[PASS]</span></div>
+              <div class="bios-line"><span>Processor Socket</span><span class="bios-val-ok">Terdeteksi Normal</span></div>
+              <div class="bios-line"><span>Memory Mode</span><span class="bios-val-ok">Dual-Channel Aktif</span></div>
+              <div class="bios-line"><span>Primary Storage</span><span class="bios-val-ok">SSD M.2 NVMe Terbaca</span></div>
+              <div class="bios-line"><span>Case &amp; CPU Fans</span><span class="bios-val-ok">RPM Stabil</span></div>
+            </div>
+            <div class="bios-foot">
+              <span id="biosSummaryNote">Unit siap masuk tahap instalasi OS / serah terima.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 8: STRATEGI KONSULTASI PELANGGAN + EDUKASI INTERAKTIF
+         ===================================================================== -->
+    <section class="slide" data-slide="7" data-theme="light" data-title="Konsultasi & Edukasi Pelanggan" aria-roledescription="slide" aria-label="Slide 8 dari 15: Pelayanan dan Konsultasi Pelanggan di Toko">
+      <div class="slide-inner">
+        <div class="slide-header-row" data-anim="lead">
+          <div class="slide-header">
+            <h2 class="slide-title">Konsultasi Spek &amp; Edukasi Pelanggan</h2>
+            <p class="slide-lead">Mencocokkan kebutuhan riil dengan anggaran di Toko BTM Mall dan menjelaskannya dengan bahasa awam.</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Pilih profil kebutuhan pelanggan">
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-client="kantor">Kantor &amp; Kasir</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-client="sekolah">Sekolah</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-client="gaming">Gaming</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-client="editing">Editing Video</button>
+          </div>
+        </div>
+
+        <div class="grid-2-equal">
+          <!-- Left: Client Priority Matrix -->
+          <div class="surface-box stack-col" data-anim="support">
+            <div class="cue-head-row">
+              <h3 class="card-title" id="clientProfileTitle">Kantor &amp; Administrasi Kasir</h3>
+              <span class="cue-tag">AMD / Intel Resmi</span>
+            </div>
+            <p id="clientProfileDesc" class="sub-cue">Respons sistem cepat untuk kasir dan dokumen dengan anggaran hemat.</p>
+
+            <div class="bars-stack">
+              <div class="bar-row">
+                <span class="bar-label">SSD NVMe</span>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill" id="clientBarStorage" style="transform: scaleX(0.75);"></div>
+                </div>
+                <span class="bar-val" id="clientValStorage">Tinggi</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">CPU &amp; RAM</span>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill bar-fill--ok" id="clientBarCpu" style="transform: scaleX(0.55);"></div>
+                </div>
+                <span class="bar-val" id="clientValCpu">Seimbang</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">VGA &amp; PSU</span>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill bar-fill--copper" id="clientBarGpu" style="transform: scaleX(0.3);"></div>
+                </div>
+                <span class="bar-val" id="clientValGpu">Dasar</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Technical Education Demos -->
+          <div class="surface-box stack-col" data-anim="visual">
+            <div class="cue-head-row">
+              <h3 class="card-title">Demo Edukasi Pelanggan Awam</h3>
+              <div class="segmented segmented--compact" role="tablist" aria-label="Pilih alat peraga edukasi">
+                <button type="button" class="seg-btn" role="tab" aria-selected="true" data-edu="nvme">NVMe vs HDD</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-edu="psu">Daya PSU</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-edu="upgrade">Upgrade</button>
+              </div>
+            </div>
+
+            <div class="stage-3d-viewport stage-3d-viewport--mini" data-stage-3d="7" aria-label="Alat peraga 3D NVMe vs HDD, Daya PSU, dan Slot Upgrade"></div>
+
+            <!-- Panel 1: Live Speed Race -->
+            <div class="edu-demo-panel" id="eduPanelNvme">
+              <div class="bars-stack">
+                <div class="bar-row">
+                  <span class="bar-label">SSD M.2 NVMe</span>
+                  <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--ok" id="raceBarNvme"></div></div>
+                  <span class="bar-val" id="raceStatNvme">Siap</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">Hard Disk (HDD)</span>
+                  <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--copper" id="raceBarHdd"></div></div>
+                  <span class="bar-val" id="raceStatHdd">Siap</span>
+                </div>
+              </div>
+              <div class="cue-head-row">
+                <span class="sub-cue">Simulasi respon booting &amp; buka aplikasi berat</span>
+                <button type="button" class="btn btn-primary" id="runStorageRaceBtn" style="padding: 0.45rem 0.9rem;">Jalankan Simulasi</button>
+              </div>
+            </div>
+
+            <!-- Panel 2: PSU Safety Margin -->
+            <div class="edu-demo-panel" id="eduPanelPsu" hidden>
+              <div class="psu-visual-meter">
+                <div class="psu-meter-row">
+                  <span>Beban Sistem + VGA</span>
+                  <span class="mono-num" style="color: var(--hardware-ink);">Puncak Beban</span>
+                </div>
+                <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--copper" style="transform: scaleX(0.62);"></div></div>
+                <div class="psu-meter-row">
+                  <span>Kapasitas PSU Ideal (Headroom Aman)</span>
+                  <span class="mono-num" style="color: var(--ok-ink);">Tegangan Stabil</span>
+                </div>
+                <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--ok" style="transform: scaleX(0.92);"></div></div>
+              </div>
+              <span class="sub-cue">PSU sesuai spesifikasi VGA menjaga kestabilan daya dan keawetan komponen.</span>
+            </div>
+
+            <!-- Panel 3: Upgrade Path -->
+            <div class="edu-demo-panel" id="eduPanelUpgrade" hidden>
+              <div class="upgrade-slots-grid">
+                <div class="slot-box is-filled"><strong>Slot RAM A2</strong><span>Terisi Awal</span></div>
+                <div class="slot-box is-open"><strong>Slot RAM B2</strong><span>Siap Dual-Channel</span></div>
+                <div class="slot-box is-filled"><strong>M.2 Slot 1</strong><span>OS &amp; Aplikasi</span></div>
+                <div class="slot-box is-open"><strong>SATA / M.2 #2</strong><span>Ekspansi Data</span></div>
+              </div>
+              <span class="sub-cue">Pemilihan motherboard menyisakan ruang upgrade bertahap tanpa ganti seluruh unit.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 9: BEDAH PROYEK KHUSUS DUAL PC @abahicanreal2
+         ===================================================================== -->
+    <section class="slide slide--dark" data-slide="8" data-theme="dark" data-title="Proyek Dual PC @abahicanreal2" aria-roledescription="slide" aria-label="Slide 9 dari 15: Proyek Khusus Dua PC @abahicanreal2">
+      <div class="slide-inner">
+        <div class="slide-header-row" data-anim="lead">
+          <div class="slide-header">
+            <h2 class="slide-title">Proyek Khusus: Dual PC @abahicanreal2</h2>
+            <p class="slide-lead">Klik unit PC di panggung spotlight 3D untuk memutar fokus ke unit berikutnya.</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Pilih unit PC proyek @abahicanreal2">
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-ican-pc="utama">PC 1 · Utama (Pribadi)</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-ican-pc="karyawan">PC 2 · Karyawan (Editing)</button>
+          </div>
+        </div>
+
+        <div class="blueprint-frame stack-col" data-anim="support">
+          <div class="stage-3d-viewport stage-3d-viewport--spotlight" data-stage-3d="8" aria-label="Panggung spotlight 3D dua unit PC pesanan abahicanreal2"></div>
+
+          <div class="blueprint-readout">
+            <span id="icanReadoutText"><strong>Spotlight Aktif · PC Utama:</strong> Live TikTok, gaming, dan live jualan — klik PC Karyawan di 3D untuk memutar panggung.</span>
+            <button type="button" class="btn-inline-photo" data-lightbox-src="img/foto%20bersama%20abah%20Ican.jpeg" data-lightbox-caption="Serah terima proyek PC spesifikasi khusus bersama klien kreator @abahicanreal2">
+              <img class="btn-inline-thumb img-focal-top" src="img/foto%20bersama%20abah%20Ican.jpeg" alt="" decoding="async">
+              <span>Foto @abahicanreal2</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ican-detail-grid" id="icanDetailPanel" data-anim="visual">
+          <div class="surface-box stack-col">
+            <div class="cue-head-row">
+              <h3 class="card-title" id="icanPcTitle">PC 1 · Utama (Pribadi @abahicanreal2)</h3>
+              <span class="cue-tag" id="icanPcRoleBadge">Live TikTok &amp; Gaming</span>
+            </div>
+            <p class="sub-cue" id="icanPcNeedDesc">Dipakai Abah Ican untuk live TikTok sambil gaming, live ngobrol santai, dan live jualan dengan tampilan estetik di kamera.</p>
+            <ul class="compact-list" id="icanPcHighlights">
+              <li><strong>Ryzen 7 7800X3D + 32GB DDR5:</strong> Performa CPU gaming kencang agar FPS tetap mulus saat live berjalan bersamaan.</li>
+              <li><strong>Casing Hyte Y70 (Hitam):</strong> Kaca panoramik 3 sisi berjalur rapi yang menonjolkan komponen di frame kamera.</li>
+              <li><strong>Paradox 1000W 80+ Gold:</strong> Cadangan daya lega &amp; stabil untuk menopang RTX 5070 12GB dalam sesi live panjang.</li>
+            </ul>
+          </div>
+
+          <div class="surface-box stack-col">
+            <div class="cue-head-row">
+              <h3 class="card-title" id="icanSpecHeading">Spesifikasi 7 Komponen · PC Utama</h3>
+              <span class="cue-tag" id="icanSpecTag">Setup Pribadi</span>
+            </div>
+            <dl class="ican-spec-grid" id="icanSpecGrid">
+              <div class="ican-spec-row is-featured">
+                <dt class="ican-spec-label">Prosesor</dt>
+                <dd class="ican-spec-val">AMD Ryzen 7 7800X3D</dd>
+              </div>
+              <div class="ican-spec-row">
+                <dt class="ican-spec-label">Memori RAM</dt>
+                <dd class="ican-spec-val">32GB DDR5 (2×16GB)</dd>
+              </div>
+              <div class="ican-spec-row is-featured">
+                <dt class="ican-spec-label">Kartu Grafis</dt>
+                <dd class="ican-spec-val">RTX 5070 12GB</dd>
+              </div>
+              <div class="ican-spec-row">
+                <dt class="ican-spec-label">SSD Utama</dt>
+                <dd class="ican-spec-val">M.2 NVMe 1TB Gen 4</dd>
+              </div>
+              <div class="ican-spec-row">
+                <dt class="ican-spec-label">Hard Disk</dt>
+                <dd class="ican-spec-val">2× 500GB (Total 1TB)</dd>
+              </div>
+              <div class="ican-spec-row is-featured">
+                <dt class="ican-spec-label">Casing</dt>
+                <dd class="ican-spec-val">Hyte Y70 (Hitam)</dd>
+              </div>
+              <div class="ican-spec-row">
+                <dt class="ican-spec-label">PSU</dt>
+                <dd class="ican-spec-val">Paradox 1000W 80+ Gold</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 10: GALERI DOKUMENTASI LAPANGAN (FILTER + LIGHTBOX)
+         ===================================================================== -->
+    <section class="slide" data-slide="9" data-theme="light" data-title="Galeri Dokumentasi Lapangan" aria-roledescription="slide" aria-label="Slide 10 dari 15: Galeri Dokumentasi Kerja di Lapangan">
+      <div class="slide-inner">
+        <div class="slide-header-row" data-anim="lead">
+          <div class="slide-header">
+            <h2 class="slide-title">Dokumentasi Kerja Lapangan</h2>
+            <p class="slide-lead">Saring kategori foto kegiatan di Gudang Cisaranten dan Toko BTM Mall — klik untuk memperbesar.</p>
+          </div>
+          <div class="cta-row" style="align-items: center;">
+            <div class="segmented" role="tablist" aria-label="Filter kategori dokumentasi">
+              <button type="button" class="seg-btn" role="tab" aria-selected="true" data-gallery-filter="all">Semua</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-gallery-filter="rakit">Perakitan &amp; Part</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-gallery-filter="toko">Toko &amp; Klien</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-gallery-filter="tim">Kerja Tim</button>
+            </div>
+            <div class="segmented segmented--compact" role="tablist" aria-label="Pilih mode galeri">
+              <button type="button" class="seg-btn" role="tab" aria-selected="true" data-gallery-view="3d">Galeri 3D</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-gallery-view="grid">Grid Foto</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="blueprint-frame blueprint-frame--light" id="gallery3dPanel" data-anim="visual">
+          <div class="stage-3d-viewport stage-3d-viewport--gallery3d" data-stage-3d="9" aria-label="Dinding galeri lengkung 3D dokumentasi kerja lapangan PKL"></div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid" data-anim="visual" hidden>
+          <button type="button" class="photo-trigger" data-gallery-cat="rakit" data-lightbox-src="img/foto%20ber4%20%232.jpeg" data-lightbox-caption="Pemasangan komponen langsung ke motherboard A520M-A PRO bersama tim">
+            <div class="photo-frame photo-frame--gallery">
+              <img class="img-focal-top" src="img/foto%20ber4%20%232.jpeg" alt="Perakitan komponen motherboard bersama tim" decoding="async">
+            </div>
+            <div class="photo-caption"><span>Perakitan Motherboard</span><span>Perbesar</span></div>
+          </button>
+
+          <button type="button" class="photo-trigger" data-gallery-cat="rakit" data-lightbox-src="img/foto%20ber3%20%231.jpeg" data-lightbox-caption="Perakitan casing dan pengkabelan di Gudang Cisaranten Kulon">
+            <div class="photo-frame photo-frame--gallery">
+              <img class="img-focal-top" src="img/foto%20ber3%20%231.jpeg" alt="Perakitan unit di Gudang Cisaranten" decoding="async">
+            </div>
+            <div class="photo-caption"><span>Rakit di Gudang Cisaranten</span><span>Perbesar</span></div>
+          </button>
+
+          <button type="button" class="photo-trigger" data-gallery-cat="rakit" data-lightbox-src="img/foto%20mobo%20%231.jpeg" data-lightbox-caption="Inspeksi motherboard dan prosesor dengan thermal paste sebelum masuk casing">
+            <div class="photo-frame photo-frame--gallery">
+              <img src="img/foto%20mobo%20%231.jpeg" alt="Inspeksi motherboard dan prosesor" decoding="async">
+            </div>
+            <div class="photo-caption"><span>Persiapan Mobo &amp; CPU</span><span>Perbesar</span></div>
+          </button>
+
+          <button type="button" class="photo-trigger" data-gallery-cat="toko" data-lightbox-src="img/foto%20bersama%20abah%20Ican.jpeg" data-lightbox-caption="Serah terima proyek khusus High-End PC bersama @abahicanreal2">
+            <div class="photo-frame photo-frame--gallery">
+              <img class="img-focal-top" src="img/foto%20bersama%20abah%20Ican.jpeg" alt="Foto bersama klien abahicanreal2" decoding="async">
+            </div>
+            <div class="photo-caption"><span>Klien @abahicanreal2</span><span>Perbesar</span></div>
+          </button>
+
+          <button type="button" class="photo-trigger" data-gallery-cat="toko" data-lightbox-src="img/foto%20ber2%20di%20toko%20%231.jpeg" data-lightbox-caption="Rotasi tugas pelayanan pelanggan di gerai Toko BTM Mall">
+            <div class="photo-frame photo-frame--gallery">
+              <img class="img-focal-top" src="img/foto%20ber2%20di%20toko%20%231.jpeg" alt="Tugas jaga toko BTM Mall" decoding="async">
+            </div>
+            <div class="photo-caption"><span>Jaga Toko BTM Mall</span><span>Perbesar</span></div>
+          </button>
+
+          <button type="button" class="photo-trigger" data-gallery-cat="tim" data-lightbox-src="img/foto%20ber4%20%231.jpeg" data-lightbox-caption="Pengecekan komponen baru RTX, motherboard A520M-HVS, dan Intel Core">
+            <div class="photo-frame photo-frame--gallery">
+              <img class="img-focal-top" src="img/foto%20ber4%20%231.jpeg" alt="Tim memegang box komponen baru" decoding="async">
+            </div>
+            <div class="photo-caption"><span>Pengecekan Stok Baru</span><span>Perbesar</span></div>
+          </button>
+
+          <button type="button" class="photo-trigger" data-gallery-cat="rakit" data-lightbox-src="img/memegang%20RTX%2030%20Series.jpeg" data-lightbox-caption="Pemeriksaan unit GPU RTX 30 Series sebelum instalasi ke slot PCIe">
+            <div class="photo-frame photo-frame--gallery">
+              <img class="img-focal-upper" src="img/memegang%20RTX%2030%20Series.jpeg" alt="Memegang kartu grafis RTX 30 Series" decoding="async">
+            </div>
+            <div class="photo-caption"><span>Unit VGA RTX 30 Series</span><span>Perbesar</span></div>
+          </button>
+
+          <button type="button" class="photo-trigger" data-gallery-cat="tim" data-lightbox-src="img/foto%20ber4%20%233.jpeg" data-lightbox-caption="Kebersamaan rekan PKL di sela operasional Nenet Computer">
+            <div class="photo-frame photo-frame--gallery">
+              <img class="img-focal-top" src="img/foto%20ber4%20%233.jpeg" alt="Kebersamaan tim PKL Nenet Computer" decoding="async">
+            </div>
+            <div class="photo-caption"><span>Kebersamaan Tim PKL</span><span>Perbesar</span></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 11: INOVASI 1 — PROTOTYPE CUSTOM PC CONFIGURATOR
+         ===================================================================== -->
+    <section class="slide slide--dark" data-slide="10" data-theme="dark" data-title="Inovasi 1: Simulasi Rakit PC Daring" aria-roledescription="slide" aria-label="Slide 11 dari 15: Usulan Inovasi Custom PC Configurator">
+      <div class="slide-inner">
+        <div class="slide-header-row" data-anim="lead">
+          <div class="slide-header">
+            <h2 class="slide-title">Usulan 1: Simulasi Rakit PC Daring</h2>
+            <p class="slide-lead">Prototipe interaktif agar pelanggan bisa memilih spek dasar dan cek kompatibilitas sebelum ke toko/WhatsApp.</p>
+          </div>
+          <button type="button" class="btn btn-outline" id="cfgPresetCreatorBtn">Terapkan Preset Kreator</button>
+        </div>
+
+        <div class="grid-2-equal">
+          <!-- Selector Controls -->
+          <div class="surface-box stack-col" data-anim="support">
+            <div class="cfg-group">
+              <span class="cfg-label">Platform Prosesor</span>
+              <div class="segmented segmented--compact" role="group" aria-label="Pilih platform prosesor">
+                <button type="button" class="seg-btn" aria-pressed="true" data-cfg-key="platform" data-cfg-val="AMD">AMD Ryzen</button>
+                <button type="button" class="seg-btn" aria-pressed="false" data-cfg-key="platform" data-cfg-val="Intel">Intel Core</button>
+              </div>
+            </div>
+
+            <div class="cfg-group">
+              <span class="cfg-label">Tujuan Penggunaan</span>
+              <div class="segmented segmented--compact" role="group" aria-label="Pilih tujuan penggunaan">
+                <button type="button" class="seg-btn" aria-pressed="true" data-cfg-key="tier" data-cfg-val="kantor">Kantor / Kasir</button>
+                <button type="button" class="seg-btn" aria-pressed="false" data-cfg-key="tier" data-cfg-val="gaming">Gaming</button>
+                <button type="button" class="seg-btn" aria-pressed="false" data-cfg-key="tier" data-cfg-val="kreator">Kreator / Editing</button>
+              </div>
+            </div>
+
+            <div class="cfg-group">
+              <span class="cfg-label">Konfigurasi RAM &amp; Storage</span>
+              <div class="cfg-inline-pair">
+                <div class="segmented segmented--compact" role="group" aria-label="Pilih kapasitas RAM">
+                  <button type="button" class="seg-btn" aria-pressed="false" data-cfg-key="ram" data-cfg-val="8GB Single">8 GB</button>
+                  <button type="button" class="seg-btn" aria-pressed="true" data-cfg-key="ram" data-cfg-val="16GB Dual-Ch">16 GB Dual-Ch</button>
+                  <button type="button" class="seg-btn" aria-pressed="false" data-cfg-key="ram" data-cfg-val="32GB Dual-Ch">32 GB Dual-Ch</button>
+                </div>
+                <div class="segmented segmented--compact" role="group" aria-label="Pilih tipe storage">
+                  <button type="button" class="seg-btn" aria-pressed="false" data-cfg-key="storage" data-cfg-val="SSD SATA">SSD SATA</button>
+                  <button type="button" class="seg-btn" aria-pressed="true" data-cfg-key="storage" data-cfg-val="SSD M.2 NVMe">M.2 NVMe</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="cfg-group">
+              <span class="cfg-label">Kartu Grafis (VGA)</span>
+              <div class="segmented segmented--compact" role="group" aria-label="Pilih kartu grafis">
+                <button type="button" class="seg-btn" aria-pressed="true" data-cfg-key="gpu" data-cfg-val="iGPU">iGPU Bawaan</button>
+                <button type="button" class="seg-btn" aria-pressed="false" data-cfg-key="gpu" data-cfg-val="RTX Entry">RTX Entry</button>
+                <button type="button" class="seg-btn" aria-pressed="false" data-cfg-key="gpu" data-cfg-val="RTX High">RTX High-End</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Output Console + Real-time 3D Builder -->
+          <div class="blueprint-frame stack-col" data-anim="visual">
+            <div class="cue-head-row">
+              <h3 class="card-title">Pratinjau 3D &amp; Validasi Teknis</h3>
+              <span class="bios-pill is-ok" id="cfgCompatBadge">Kompatibel</span>
+            </div>
+
+            <div class="stage-3d-viewport stage-3d-viewport--config" data-stage-3d="10" aria-label="Simulasi rakit PC 3D real-time"></div>
+
+            <dl class="qr-meta-grid">
+              <div>
+                <dt>Arsitektur Terpilih</dt>
+                <dd id="cfgSummaryBuild">AMD Ryzen · Kantor / Kasir</dd>
+              </div>
+              <div>
+                <dt>Rekomendasi Kelas PSU</dt>
+                <dd id="cfgPsuClass">450W Bersertifikat (Cukup)</dd>
+              </div>
+              <div>
+                <dt>Kebutuhan Casing &amp; Airflow</dt>
+                <dd id="cfgCaseClass">Standar · Pendinginan Ringan</dd>
+              </div>
+              <div>
+                <dt>Status Jalur Memori &amp; Boot</dt>
+                <dd id="cfgMemNote">Dual-Channel · Booting Cepat NVMe</dd>
+              </div>
+            </dl>
+
+            <div class="wa-preview">
+              <span class="mono-num wa-preview-label">Draf Pesan Konsultasi WhatsApp (Contoh)</span>
+              <p id="cfgWaPreview" class="sub-cue" style="color: var(--text-primary); margin-top: 0.25rem;">"Halo Nenet Computer, saya simulasi rakit PC AMD untuk Kantor (16GB Dual-Ch, M.2 NVMe, iGPU). Mohon cek stok part resmi &amp; estimasi harga."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 12: INOVASI 2 & 3 — PERAWATAN BERKALA & QC QR CODE
+         ===================================================================== -->
+    <section class="slide" data-slide="11" data-theme="light" data-title="Inovasi 2 & 3: Perawatan & QC QR" aria-roledescription="slide" aria-label="Slide 12 dari 15: Paket Perawatan Berkala dan QC Checklist QR Code">
+      <div class="slide-inner">
+        <div class="slide-header" data-anim="lead">
+          <h2 class="slide-title">Usulan 2 &amp; 3: Perawatan Berkala &amp; QC QR Code</h2>
+          <p class="slide-lead">Menjaga performa suhu unit gaming/editing dan mempermudah pelacakan garansi pasca-perakitan.</p>
+        </div>
+
+        <div class="grid-2-asymmetric">
+          <!-- Left: Unified 3D Thermal Maintenance & Laser QR Tag Stage -->
+          <div class="blueprint-frame blueprint-frame--light stack-col" data-anim="support">
+            <div class="stage-3d-viewport stage-3d-viewport--maint" data-stage-3d="11" aria-label="Simulasi 3D heatsink berdebu versus bersih dan pemindaian stiker QR QC"></div>
+            <div class="blueprint-readout">
+              <span><strong>Interaktif 3D:</strong> Klik kontrol di kanan untuk membandingkan kondisi debu termal &amp; pindai laser QR.</span>
+            </div>
+          </div>
+
+          <!-- Right: Periodic Maintenance & QR Controls -->
+          <div class="stack-col" data-anim="visual">
+            <div class="surface-box stack-col">
+              <div class="cue-head-row">
+                <h3 class="card-title">Paket Perawatan 6–12 Bulan</h3>
+                <span class="pillar-tag pillar-tag--copper" style="margin-bottom: 0;">Purna Jual</span>
+              </div>
+
+              <div class="segmented segmented--compact" role="tablist" aria-label="Pilih kondisi perawatan unit">
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-maint="baru">Baru Rakit</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="true" data-maint="kotor">6–12 Bln (Berdebu)</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-maint="servis">Pasca Servis</button>
+              </div>
+
+              <div class="bars-stack">
+                <div class="bar-row">
+                  <span class="bar-label">Efisiensi Airflow</span>
+                  <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="maintBarAirflow" style="transform: scaleX(0.45);"></div></div>
+                  <span class="bar-val" id="maintValAirflow">Terhambat</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">Beban Suhu Kerja</span>
+                  <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--copper" id="maintBarHeat" style="transform: scaleX(0.88);"></div></div>
+                  <span class="bar-val" id="maintValHeat">Tinggi</span>
+                </div>
+              </div>
+
+              <div class="chip-grid" id="maintChips">
+                <span class="cue-chip">Cleaning debu menyeluruh</span>
+                <span class="cue-chip">Re-paste thermal CPU/GPU</span>
+                <span class="cue-chip">Rapikan kabel &amp; cek SSD</span>
+              </div>
+            </div>
+
+            <div class="surface-box stack-col">
+              <div class="cue-head-row">
+                <h3 class="card-title">Stiker QC Digital QR Code</h3>
+                <div class="segmented segmented--compact" role="tablist" aria-label="Pilih contoh stiker QR unit">
+                  <button type="button" class="seg-btn" role="tab" aria-selected="true" data-qc="kantor">Kantor</button>
+                  <button type="button" class="seg-btn" role="tab" aria-selected="false" data-qc="gaming">Gaming</button>
+                  <button type="button" class="seg-btn" role="tab" aria-selected="false" data-qc="kreator">Kreator</button>
+                </div>
+              </div>
+
+              <div class="qr-demo-grid">
+                <div class="qr-box qr-scan-wrap" aria-hidden="true">
+                  <div class="qr-scan-beam" id="qrScanBeam"></div>
+                  <svg width="74" height="74" viewBox="0 0 88 88" fill="none">
+                    <rect width="88" height="88" fill="var(--white)"></rect>
+                    <rect x="6" y="6" width="24" height="24" rx="2" stroke="var(--slate-900)" stroke-width="4"></rect>
+                    <rect x="13" y="13" width="10" height="10" fill="var(--slate-900)"></rect>
+                    <rect x="58" y="6" width="24" height="24" rx="2" stroke="var(--slate-900)" stroke-width="4"></rect>
+                    <rect x="65" y="13" width="10" height="10" fill="var(--slate-900)"></rect>
+                    <rect x="6" y="58" width="24" height="24" rx="2" stroke="var(--slate-900)" stroke-width="4"></rect>
+                    <rect x="13" y="65" width="10" height="10" fill="var(--slate-900)"></rect>
+                    <rect x="38" y="10" width="6" height="6" fill="var(--cobalt-600)"></rect>
+                    <rect x="46" y="18" width="6" height="12" fill="var(--slate-900)"></rect>
+                    <rect x="36" y="36" width="16" height="16" rx="2" fill="var(--cobalt-600)"></rect>
+                    <rect x="10" y="40" width="14" height="6" fill="var(--slate-900)"></rect>
+                    <rect x="58" y="38" width="10" height="10" fill="var(--slate-900)"></rect>
+                    <rect x="72" y="44" width="10" height="18" fill="var(--slate-900)"></rect>
+                    <rect x="40" y="62" width="14" height="8" fill="var(--slate-900)"></rect>
+                    <rect x="60" y="66" width="22" height="16" fill="var(--slate-900)"></rect>
+                  </svg>
+                </div>
+                <dl class="qr-meta-grid">
+                  <div><dt>Kategori Unit</dt><dd id="qcUnit">PC Administrasi Kantor (Contoh)</dd></div>
+                  <div><dt>Status Uji &amp; Lokasi</dt><dd id="qcStatus">Gudang Cisaranten · POST Lolos</dd></div>
+                  <div><dt>Ringkasan Spek</dt><dd id="qcSpec">CPU Kantor + Dual-Ch RAM + NVMe</dd></div>
+                  <div><dt>Manfaat Garansi</dt><dd id="qcNote">Lacak riwayat teknisi &amp; klaim resmi</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 13: EVALUASI KONSTRUKTIF & SIMULASI SHIFT 3 PIHAK
+         ===================================================================== -->
+    <section class="slide slide--dark" data-slide="12" data-theme="dark" data-title="Kritik, Saran & Simulasi Shift" aria-roledescription="slide" aria-label="Slide 13 dari 15: Evaluasi, Kritik, dan Saran Konstruktif">
+      <div class="slide-inner">
+        <div class="slide-header-row" data-anim="lead">
+          <div class="slide-header">
+            <h2 class="slide-title">Evaluasi &amp; Usulan Perbaikan</h2>
+            <p class="slide-lead">Pilih pihak terkait untuk melihat temuan lapangan dan solusi konkret yang diusulkan.</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Pilih pihak evaluasi">
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-eval="industri">Industri · Nenet Computer</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-eval="sekolah">Sekolah · SMK MedikaCom</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-eval="siswa">Adik Kelas TKJ</button>
+          </div>
+        </div>
+
+        <!-- Panel 1: Industry + Interactive Shift Comparison -->
+        <div class="grid-2-equal" id="evalPanelIndustri" data-anim="visual">
+          <div class="surface-box stack-col">
+            <div class="cue-head-row">
+              <h3 class="card-title">Apresiasi &amp; Catatan untuk DUDI</h3>
+              <span class="pillar-tag pillar-tag--copper" style="margin-bottom: 0;">Evaluasi Jam Kerja</span>
+            </div>
+            <div class="chip-grid">
+              <span class="cue-chip">Lingkungan praktik sangat suportif (+)</span>
+              <span class="cue-chip">Durasi 9,5–&gt;12 jam menguras fisik</span>
+              <span class="cue-chip">Saran: proporsional ~8 jam / shift</span>
+            </div>
+          </div>
+
+          <div class="blueprint-frame stack-col">
+            <div class="cue-head-row">
+              <h3 class="card-title">Simulasi Pola Shift Usulan</h3>
+              <div class="segmented segmented--compact" role="tablist" aria-label="Bandingkan pola shift">
+                <button type="button" class="seg-btn" role="tab" aria-selected="true" data-shift-plan="now">Pola Saat Ini</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-shift-plan="proposed">Usulan 2 Shift</button>
+              </div>
+            </div>
+
+            <div class="stage-3d-viewport stage-3d-viewport--mini" data-stage-3d="12" aria-label="Simulasi neraca keseimbangan 3D pola shift kerja"></div>
+
+            <div class="shift-timeline-vis" id="shiftPlanVisual">
+              <div class="shift-block is-long">
+                <strong>1 Sesi Penuh: 09.30 – 20.00 / 22.00 WIB</strong>
+                <span>9,5 hingga &gt;12 jam kerja tanpa pergantian · Risiko lelah</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: School -->
+        <div class="grid-2-equal" id="evalPanelSekolah" hidden>
+          <div class="surface-box stack-col">
+            <h3 class="card-title">Pemantauan DUDI Berkala</h3>
+            <div class="chip-grid">
+              <span class="cue-chip">Cek kesesuaian jam kerja siswa</span>
+              <span class="cue-chip">Evaluasi beban tugas lapangan</span>
+            </div>
+          </div>
+          <div class="surface-box stack-col">
+            <h3 class="card-title">Praktik Hardware Generasi Baru</h3>
+            <div class="chip-grid">
+              <span class="cue-chip">Instalasi SSD M.2 NVMe</span>
+              <span class="cue-chip">Pendingin modern &amp; manajemen kabel</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Future Interns -->
+        <div class="grid-4" id="evalPanelSiswa" hidden>
+          <div class="surface-box"><span class="pillar-tag">Fisik</span><h3 class="card-title">Ketahanan &amp; Disiplin</h3></div>
+          <div class="surface-box"><span class="pillar-tag">Teknis</span><h3 class="card-title">Kompatibilitas Part</h3></div>
+          <div class="surface-box"><span class="pillar-tag">Sikap</span><h3 class="card-title">Aktif Bertanya</h3></div>
+          <div class="surface-box"><span class="pillar-tag">Layanan</span><h3 class="card-title">Etika Pelanggan</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 14: PETA KOMPETENSI & KESIMPULAN (+ MODAL PUSTAKA & JURNAL)
+         ===================================================================== -->
+    <section class="slide" data-slide="13" data-theme="light" data-title="Kompetensi & Kesimpulan" aria-roledescription="slide" aria-label="Slide 14 dari 15: Peta Pencapaian Kompetensi dan Kesimpulan">
+      <div class="slide-inner">
+        <div class="slide-header-row" data-anim="lead">
+          <div class="slide-header">
+            <h2 class="slide-title">Peta Kompetensi &amp; Kesimpulan PKL</h2>
+            <p class="slide-lead">Klik setiap pilar kompetensi untuk melihat bukti praktik langsung selama 4 bulan di Bandung.</p>
+          </div>
+          <button type="button" class="btn btn-outline" id="openPustakaBtn">Daftar Pustaka &amp; Jurnal (5 Sumber)</button>
+        </div>
+
+        <div class="grid-2-asymmetric">
+          <div class="comp-grid-4" role="tablist" aria-label="Empat kompetensi inti PKL" data-anim="support">
+            <button type="button" class="stage-btn" role="tab" aria-selected="true" data-comp="rakit">
+              <span class="stage-num">1</span>
+              <span><span class="stage-heading">Perakitan Terstruktur</span><span class="stage-sub">Kantor, gaming, hingga high-end</span></span>
+            </button>
+            <button type="button" class="stage-btn" role="tab" aria-selected="false" data-comp="post">
+              <span class="stage-num">2</span>
+              <span><span class="stage-heading">Pengujian POST &amp; BIOS</span><span class="stage-sub">Kipas, display, &amp; deteksi part</span></span>
+            </button>
+            <button type="button" class="stage-btn" role="tab" aria-selected="false" data-comp="komunikasi">
+              <span class="stage-num">3</span>
+              <span><span class="stage-heading">Komunikasi Konsultasi</span><span class="stage-sub">Bahasa teknis ramah pelanggan</span></span>
+            </button>
+            <button type="button" class="stage-btn" role="tab" aria-selected="false" data-comp="etos">
+              <span class="stage-num">4</span>
+              <span><span class="stage-heading">Ketelitian &amp; Etos Kerja</span><span class="stage-sub">Cable tray &amp; part bernilai tinggi</span></span>
+            </button>
+          </div>
+
+          <div class="stack-col" data-anim="visual">
+            <div class="blueprint-frame blueprint-frame--light stack-col">
+              <div class="stage-3d-viewport stage-3d-viewport--comp" data-stage-3d="13" aria-label="Visualisasi 3D empat pilar kompetensi PKL"></div>
+              <div class="cue-head-row">
+                <h3 class="card-title" id="compEvidenceTitle">Bukti Lapangan: Perakitan Terstruktur</h3>
+                <span class="cue-tag" id="compEvidenceLoc">Gudang Cisaranten</span>
+              </div>
+              <div class="chip-grid" id="compEvidenceChips">
+                <span class="cue-chip">4 Tahap SOP bebas benturan</span>
+                <span class="cue-chip">Pemasangan inti di luar casing</span>
+                <span class="cue-chip">Unit high-end @abahicanreal2</span>
+              </div>
+            </div>
+
+            <div class="fact-strip">
+              <div class="fact-cell"><span class="fact-num mono-num">4 Bln</span><span class="fact-label">20 Jul – 20 Nov 2026</span></div>
+              <div class="fact-cell"><span class="fact-num mono-num">2 Lokasi</span><span class="fact-label">Toko BTM &amp; Gudang</span></div>
+              <div class="fact-cell"><span class="fact-num mono-num">US 2026</span><span class="fact-label">Syarat Ujian Sekolah</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 15: PENUTUP & PANEL NAVIGASI TANYA JAWAB PENGUJI
+         ===================================================================== -->
+    <section class="slide slide--dark" data-slide="14" data-theme="dark" data-title="Penutup & Panel Tanya Jawab" aria-roledescription="slide" aria-label="Slide 15 dari 15: Penutup dan Sesi Tanya Jawab">
+      <div class="slide-inner">
+        <div class="grid-2-asymmetric">
+          <div class="slide-header" data-anim="lead">
+            <div class="brand-bar">
+              <img class="brand-mark brand-mark--lg" src="logo/logo-smk.png.webp" alt="Logo SMK MedikaCom Bandung" decoding="async">
+              <img class="brand-mark brand-mark--lg brand-mark--cover" src="logo/logo%20nenet%20computer.jpeg" alt="Logo Nenet Computer Bandung" decoding="async">
+              <span class="meta-pill">Penutup Sidang PKL · TA 2026/2027</span>
+            </div>
+
+            <h2 class="hero-title">Terima Kasih &amp; Tanya Jawab</h2>
+            <p class="slide-lead">Siap berdiskusi dan mendemonstrasikan ulang setiap tahapan kerja bersama tim penguji.</p>
+
+            <dl class="meta-grid" data-anim="support">
+              <div>
+                <dt class="meta-item-label">Kepala SMK MedikaCom Bandung</dt>
+                <dd class="meta-item-val">Iis Ismawati, S.Kom., M.Kom.</dd>
+              </div>
+              <div>
+                <dt class="meta-item-label">Waka Hubin &amp; Kaprog / Pembimbing TKJ</dt>
+                <dd class="meta-item-val">Ismayaini Ahmad Zais, S.T., M.M. · Kaka Pradita, S.Ds.</dd>
+              </div>
+              <div>
+                <dt class="meta-item-label">Pimpinan &amp; Pembimbing Industri</dt>
+                <dd class="meta-item-val">Dede Hendra · Ferry Andriansyah</dd>
+              </div>
+              <div>
+                <dt class="meta-item-label">Penyusun</dt>
+                <dd class="meta-item-val">Abdul Ghani Putra Permana</dd>
+              </div>
+            </dl>
+
+            <div class="cta-row" data-anim="support">
+              <button type="button" class="btn btn-primary" id="restartDeckBtn">Kembali ke Slide 1</button>
+              <button type="button" class="btn btn-outline" data-open-overview>Daftar 15 Slide (G)</button>
+            </div>
+          </div>
+
+          <div class="blueprint-frame stack-col" data-anim="visual">
+            <div class="stage-3d-viewport stage-3d-viewport--finale" data-stage-3d="14" aria-label="Visualisasi 3D unit PC lengkap dan plakat penutup sidang PKL"></div>
+
+            <div class="qa-jump-grid">
+              <button type="button" class="qa-jump-btn" data-jump-slide="5">Alur Rakit 4 Tahap</button>
+              <button type="button" class="qa-jump-btn" data-jump-slide="6">Simulasi Uji POST</button>
+              <button type="button" class="qa-jump-btn" data-jump-slide="7">Edukasi NVMe &amp; PSU</button>
+              <button type="button" class="qa-jump-btn" data-jump-slide="8">Dual PC @abahicanreal2</button>
+              <button type="button" class="qa-jump-btn" data-jump-slide="10">Demo Configurator</button>
+              <button type="button" class="qa-jump-btn" data-jump-slide="12">Evaluasi Jam Kerja</button>
+            </div>
+
+            <div class="blueprint-readout">
+              <span><strong>Pintasan Presenter:</strong> <strong>G</strong> Daftar Slide · <strong>N</strong> Cue Bicara · <strong>L</strong> Laser Pointer · <strong>T</strong> Timer 32m</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Discreet Toggleable Speaker Cue Drawer (Hidden on projector unless N is pressed) -->
+  <aside class="speaker-drawer" id="speakerDrawer" aria-label="Cue bicara presenter" hidden>
+    <div class="speaker-drawer-head">
+      <strong id="speakerDrawerTitle">Cue Bicara · Slide 01</strong>
+      <button type="button" class="modal-close" data-toggle-notes aria-label="Tutup cue bicara">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <ul class="speaker-cue-list" id="speakerCueList"></ul>
+  </aside>
+
+  <!-- Persistent Compact Bottom HUD -->
+  <nav class="hud-bar" aria-label="Navigasi presentasi">
+    <button type="button" class="hud-btn" id="prevSlideBtn" aria-label="Slide sebelumnya">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"></path>
+      </svg>
+      <span class="hud-label">Sebelumnya</span>
+    </button>
+
+    <span class="hud-divider" aria-hidden="true"></span>
+
+    <button type="button" class="hud-counter" data-open-overview aria-label="Buka daftar semua slide">
+      <span id="currentSlideNum">01</span>
+      <span>/</span>
+      <span id="totalSlideNum">15</span>
+    </button>
+
+    <span class="hud-divider" aria-hidden="true"></span>
+
+    <button type="button" class="hud-btn" id="nextSlideBtn" aria-label="Slide berikutnya">
+      <span class="hud-label">Berikutnya</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18l6-6-6-6"></path>
+      </svg>
+    </button>
+
+    <span class="hud-divider hud-extra-divider" aria-hidden="true"></span>
+
+    <button type="button" class="hud-btn hud-tool-btn" id="toggleNotesBtn" data-toggle-notes aria-pressed="false" aria-label="Tampilkan atau sembunyikan cue bicara (N)" title="Cue Bicara (N)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+      <span class="hud-label">Cue</span>
+    </button>
+
+    <button type="button" class="hud-btn hud-tool-btn" id="toggleLaserBtn" aria-pressed="false" aria-label="Aktifkan penunjuk laser (L)" title="Laser Pointer (L)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>
+      <span class="hud-label">Laser</span>
+    </button>
+  </nav>
+  <div class="sr-only" aria-live="polite" id="timerAnnouncer"></div>
+
+  <!-- Accessible Overview Modal -->
+  <dialog class="modal-dialog" id="overviewDialog" aria-labelledby="overviewTitle">
+    <div class="modal-head">
+      <h2 class="card-title" id="overviewTitle">Daftar Slide Presentasi (15 Slide)</h2>
+      <button type="button" class="modal-close" data-close-dialog="overviewDialog" aria-label="Tutup daftar slide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </dialog>
+
+  <!-- Accessible Photo Lightbox Modal -->
+  <dialog class="modal-dialog" id="lightboxDialog" aria-labelledby="lightboxCaption">
+    <div class="modal-head">
+      <h2 class="card-title" id="lightboxTitle">Dokumentasi Foto PKL</h2>
+      <button type="button" class="modal-close" data-close-dialog="lightboxDialog" aria-label="Tutup pratinjau foto">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="lightbox-stage">
+      <img class="lightbox-img" id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Pratinjau dokumentasi PKL">
+      <div class="lightbox-foot">
+        <p id="lightboxCaption"></p>
+        <div class="cta-row">
+          <button type="button" class="btn btn-outline" id="lightboxPrevBtn" style="padding: 0.45rem 0.9rem;">Foto Sebelumnya</button>
+          <button type="button" class="btn btn-outline" id="lightboxNextBtn" style="padding: 0.45rem 0.9rem;">Foto Berikutnya</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Accessible Bibliography & Journal Summary Modal -->
+  <dialog class="modal-dialog" id="pustakaDialog" aria-labelledby="pustakaTitle">
+    <div class="modal-head">
+      <h2 class="card-title" id="pustakaTitle">Daftar Pustaka &amp; Ringkasan Jurnal PKL</h2>
+      <button type="button" class="modal-close" data-close-dialog="pustakaDialog" aria-label="Tutup daftar pustaka">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="stack-col">
+      <div>
+        <h3 class="card-title" style="margin-bottom: 0.5rem;">Daftar Pustaka (5 Sumber Laporan)</h3>
+        <ul class="compact-list">
+          <li>darkFlash (2026) — Rakit PC Anda Sendiri! Panduan Wajib untuk Pemula DIY.</li>
+          <li>Intel (2025) — Cara Merakit PC Gaming: Panduan Komponen dan Perakitan.</li>
+          <li>MSI (2025) — Panduan Lengkap Merakit PC untuk Pemula (Ebook ID).</li>
+          <li>Nenet Computer (2026) — Etalase Resmi Shopee Indonesia (shopee.co.id/nenet_computer).</li>
+          <li>Nenet Computer (2026) — Toko Online Resmi Tokopedia Bandung (tokopedia.com/nenetcomputer).</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="card-title" style="margin-bottom: 0.5rem;">Lampiran 1 · Ringkasan Jurnal Harian</h3>
+        <div class="journal-table-wrap">
+          <table class="journal-table">
+            <thead>
+              <tr><th>Periode</th><th>Ringkasan Kegiatan</th><th>Lokasi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono-num">Jul – Agu 2026</td><td>Pengenalan lingkungan kerja, stok part, rakit PC standar/kantor.</td><td>Gudang &amp; Toko</td></tr>
+              <tr><td class="mono-num">Sep 2026</td><td>Rakit PC gaming/editing rutin, cable management, uji POST.</td><td>Gudang</td></tr>
+              <tr><td class="mono-num">Okt 2026</td><td>Konsultasi pelanggan toko &amp; rakit PC high-end (@abahicanreal2).</td><td>Toko &amp; Gudang</td></tr>
+              <tr><td class="mono-num">Nov 2026</td><td>Perakitan pesanan harian, cek akhir unit, &amp; penutupan PKL.</td><td>Toko &amp; Gudang</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/slides.js"></script>
+  <script type="module" src="js/interactions.js"></script>
+</body>
+</html>
